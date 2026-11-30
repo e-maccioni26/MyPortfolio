@@ -171,7 +171,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {project.longDescription && (
         <section className="wrap" style={{ paddingBottom: 140 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 56 }}>
+          <div className="duo">
             <div className="reveal" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               <span className="eyebrow mono">À propos du projet</span>
               <h2 className="h2 hd">
@@ -180,7 +180,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <span className="acc">en détail.</span>
               </h2>
             </div>
-            <div className="reveal" style={{ gridColumn: "span 2", display: "flex", flexDirection: "column", gap: 22, fontSize: 19, lineHeight: 1.7, color: "var(--e-muted)" }}>
+            <div className="reveal" style={{ display: "flex", flexDirection: "column", gap: 22, fontSize: 19, lineHeight: 1.7, color: "var(--e-muted)" }}>
               {enParagraphes(project.longDescription).map((bloc, i) => (
                 <p key={i} style={{ margin: 0 }}>
                   {bloc}

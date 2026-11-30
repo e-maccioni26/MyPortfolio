@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import Logo from "@/components/Logo"
+import { GererCookies } from "@/components/consentement"
 
 /**
  * Pied de page commun à toutes les pages.
@@ -70,9 +71,10 @@ export default function SiteFooter() {
 
         <div className="ft-bottom">
           <span>© {annee} Elone Maccioni · Développeur web freelance à Paris</span>
-          <span style={{ display: "flex", gap: 24 }}>
+          <span style={{ display: "flex", flexWrap: "wrap", gap: "12px 24px" }}>
             <Link href="/mentions-legales">Mentions légales</Link>
             <Link href="/politique-confidentialite">Confidentialité</Link>
+            <GererCookies />
           </span>
         </div>
       </div>

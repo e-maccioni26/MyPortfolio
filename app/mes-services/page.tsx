@@ -140,15 +140,15 @@ export default function MesServicesPage() {
         </div>
       </section>
 
-      <section className="wrap" style={{ padding: "140px 32px" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 56 }}>
+      <section className="wrap" style={{ paddingTop: 140, paddingBottom: 140 }}>
+        <div className="duo">
           <div className="reveal" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <EnteteSection eyebrow="FAQ">
               Questions <span className="acc">fréquentes</span>
             </EnteteSection>
             <p style={{ margin: 0, color: "var(--e-muted)", fontSize: 17, lineHeight: 1.6 }}>Tout ce qu’il faut savoir avant de démarrer un projet.</p>
           </div>
-          <div className="reveal" style={{ gridColumn: "span 2", minWidth: 0 }}>
+          <div className="reveal">
             <FaqAccordion items={faqs} />
           </div>
         </div>

@@ -54,7 +54,7 @@ const ARTICLES: ArticleLegal[] = [
     titre: "Cookies",
     contenu: (
       <p>
-        Ce site utilise des outils de mesure d'audience (Google Tag Manager, Vercel Analytics et Speed Insights) afin de suivre la fréquentation et d'améliorer l'expérience utilisateur. Ces outils peuvent déposer des cookies ou traceurs techniques. Aucune donnée personnelle identifiable n'est vendue ni partagée à des fins publicitaires.
+        Avec votre accord, ce site utilise Google Tag Manager et Google Analytics pour mesurer la fréquentation et améliorer l'expérience utilisateur. Ces outils déposent des cookies et ne sont chargés qu'après votre acceptation. Vercel Analytics et Speed Insights mesurent la fréquentation et les performances sans cookie. Votre choix est conservé 6 mois sur votre appareil et vous pouvez le modifier à tout moment avec « Gérer les cookies », en bas de page. Aucune donnée personnelle identifiable n'est vendue ni partagée à des fins publicitaires.
       </p>
     ),
   },

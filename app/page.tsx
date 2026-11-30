@@ -135,10 +135,7 @@ export default function Home() {
               <span className="acc">développeur web freelance.</span>
             </EnteteSection>
             <p style={{ margin: 0, fontSize: 18, lineHeight: 1.7, color: "var(--e-muted)" }}>
-              Je conçois et développe des sites et applications web sur mesure pour des entreprises et des indépendants. Moi c’est Elone, développeur web freelance sur Paris. Mon point de départ est de connaître le besoin de mon client avant tout, la clef d’un bon projet est la communication et la confiance. Je prends le temps de vous comprendre avant de commencer quoi que ce soit. Sinon le reste du temps, je veille sur la tech et l’IA, et je partage ce que j’apprends sur le blog.
-            </p>
-            <p style={{ margin: 0, fontSize: 18, lineHeight: 1.7, color: "var(--e-muted)" }}>
-              En parallèle, je documente ma veille Tech &amp; IA chaque semaine. C’est ce qui me permet de rester à jour sur des technologies qui évoluent vite, et d’en faire bénéficier directement mes clients.
+              Moi c’est Elone, développeur web freelance sur Paris. Mon point de départ est de connaître le besoin de mon client avant tout, la clef d’un bon projet est la communication et la confiance. Je prends le temps de vous comprendre avant de commencer quoi que ce soit. Sinon le reste du temps, je veille sur la tech et l’IA, et je partage ce que j’apprends sur le blog.
             </p>
           </div>
         </div>
@@ -177,7 +174,7 @@ export default function Home() {
       <AvisDefilement />
 
       <section id="faq" style={{ background: "var(--e-surface)", padding: "140px 0", marginBottom: 120 }}>
-        <div className="wrap" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 56 }}>
+        <div className="wrap duo">
           <div className="reveal" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <EnteteSection eyebrow="05 — FAQ">
               Questions <span className="acc">fréquentes</span>
@@ -187,7 +184,7 @@ export default function Home() {
               Une autre question ? <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
-          <div className="reveal" style={{ gridColumn: "span 2", minWidth: 0 }}>
+          <div className="reveal">
             <FaqAccordion items={faqs} />
           </div>
         </div>
