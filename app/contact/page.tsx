@@ -4,7 +4,9 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Loader2, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowRight, Loader2, Mail, MapPin, Phone } from 'lucide-react';
+import TitreAnime from '@/components/titre-anime';
+import { services } from '@/components/services-data';
 
 const formSchema = z.object({
   name: z.string()
@@ -30,10 +32,15 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
+const CALENDLY = 'https://calendly.com/elonemacc/appel-gratuit';
+
+const TYPES_DE_PROJET = services.map((s) => s.titre);
+
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [types, setTypes] = useState<string[]>([]);
 
   const {
     register,
@@ -44,18 +51,25 @@ export default function ContactPage() {
     resolver: zodResolver(formSchema),
   });
 
+  const basculerType = (type: string) =>
+    setTypes((actuels) => (actuels.includes(type) ? actuels.filter((t) => t !== type) : [...actuels, type]));
+
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
     setSubmitStatus('idle');
     setErrorMessage('');
 
     try {
+      // L'API ne connaît que nom, email et message : les types de projet cochés
+      // sont ajoutés en tête du message pour arriver dans le même mail.
+      const message = types.length ? `Type de projet : ${types.join(', ')}.\n\n${data.message}` : data.message;
+
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, message }),
       });
 
       const result = await response.json();
@@ -71,6 +85,7 @@ export default function ContactPage() {
 
       setSubmitStatus('success');
       reset();
+      setTypes([]);
     } catch (error) {
       setSubmitStatus('error');
       setErrorMessage(error instanceof Error ? error.message : 'Une erreur s\'est produite');
@@ -79,183 +94,134 @@ export default function ContactPage() {
     }
   };
 
+  const info = [
+    { label: 'Email', valeur: 'contact@elonemaccioni.fr', href: 'mailto:contact@elonemaccioni.fr', Icone: Mail },
+    { label: 'Téléphone', valeur: '+33 6 95 15 80 73', href: 'tel:+33695158073', Icone: Phone },
+    { label: 'Localisation', valeur: 'Paris, France · missions à distance', Icone: MapPin },
+  ];
+
   return (
-    <main className="min-h-screen">
-      <section className="max-w-3xl mx-auto px-6 pt-16 pb-4 text-center flex flex-col items-center gap-4">
-        <span className="font-mono text-xs font-semibold tracking-wide uppercase text-secondary">
-          Contact
-        </span>
-        <h1 className="font-heading text-4xl md:text-[42px] font-extrabold leading-tight tracking-tight text-foreground">
-          Me contacter
-        </h1>
-        <p className="text-[15px] leading-relaxed text-muted-foreground max-w-xl">
-          J'interviens sur Paris et en Île-de-France ou à distance pour toute la France. Pour un
-          devis précis, indiquez dans votre message le type de projet (site vitrine, refonte,
-          application...), vos échéances et si vous en avez un, l'adresse du site actuel.
-        </p>
+    <main className="em-page pg-contact">
+      <section style={{ position: 'relative', padding: '90px 0 100px' }}>
+        <div className="gridbg" />
+        <div className="wrap" style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 64, alignItems: 'start' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+            <span className="eyebrow mono fadein">Contact</span>
+            <TitreAnime texte="Parlons de votre projet." accent={['projet.']} delai={100} pas={90} />
+            <p className="fadein" style={{ animationDelay: '500ms', margin: 0, maxWidth: 480, fontSize: 19, lineHeight: 1.6, color: 'var(--e-muted)' }}>
+              Un site, une app, un référencement à améliorer ? Écrivez-moi, je réponds avec un devis gratuit sous 24h.
+            </p>
+            <p className="fadein" style={{ animationDelay: '600ms', margin: 0, maxWidth: 480, fontSize: 15, lineHeight: 1.65, color: 'var(--e-muted)' }}>
+              J&apos;interviens sur Paris et en Île-de-France ou à distance pour toute la France. Pour un devis précis, indiquez dans votre message le type de projet (site vitrine, refonte, application...), vos échéances et si vous en avez un, l&apos;adresse du site actuel.
+            </p>
+            <div className="fadein" style={{ animationDelay: '700ms', display: 'flex', flexDirection: 'column', gap: 12, marginTop: 8 }}>
+              {info.map(({ label, valeur, href, Icone }) => {
+                const contenu = (
+                  <>
+                    <span className="ic" aria-hidden="true">
+                      <Icone size={20} />
+                    </span>
+                    <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                      <span className="mono" style={{ fontSize: 12, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--e-muted)' }}>{label}</span>
+                      <span style={{ fontWeight: 600, fontSize: 17, overflowWrap: 'anywhere' }}>{valeur}</span>
+                    </span>
+                  </>
+                );
+                return href ? (
+                  <a key={label} className="info" href={href}>{contenu}</a>
+                ) : (
+                  <div key={label} className="info">{contenu}</div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="formcard fadein" style={{ animationDelay: '400ms' }}>
+            {submitStatus === 'success' ? (
+              <div className="sent" role="status">
+                <span className="sent-ring">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--e-primary)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12l5 5 9-10" />
+                  </svg>
+                </span>
+                <h2 className="hd" style={{ margin: 0, fontSize: 34, letterSpacing: '-0.02em' }}>Message envoyé</h2>
+                <p style={{ margin: 0, maxWidth: 360, color: 'var(--e-muted)', lineHeight: 1.6 }}>
+                  Merci ! Je reviens vers vous sous 24h avec une première réponse.
+                </p>
+                <button type="button" className="btn" style={{ background: 'var(--e-surface)', color: 'var(--e-fg)' }} onClick={() => setSubmitStatus('idle')}>
+                  Envoyer un autre message
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit(onSubmit)} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+                <h2 className="hd" style={{ margin: 0, fontSize: 30, letterSpacing: '-0.02em' }}>Votre projet en quelques mots</h2>
+
+                {submitStatus === 'error' && (
+                  <div className="form-alert" role="alert">
+                    <strong>Erreur lors de l&apos;envoi du message.</strong> {errorMessage || 'Veuillez réessayer ultérieurement.'}
+                  </div>
+                )}
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <span className="lbl" id="type-lbl">Type de projet</span>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }} role="group" aria-labelledby="type-lbl">
+                    {TYPES_DE_PROJET.map((t) => (
+                      <button key={t} type="button" className={`chip${types.includes(t) ? ' sel' : ''}`} aria-pressed={types.includes(t)} onClick={() => basculerType(t)}>
+                        {t}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: 16 }}>
+                  <div className="field">
+                    <label htmlFor="name">Nom et prénom</label>
+                    <input id="name" type="text" autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-err' : undefined} {...register('name')} disabled={isSubmitting} />
+                    {errors.name && <p id="name-err" className="field-err">{errors.name.message}</p>}
+                  </div>
+                  <div className="field">
+                    <label htmlFor="email">Email</label>
+                    <input id="email" type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-err' : undefined} {...register('email')} disabled={isSubmitting} />
+                    {errors.email && <p id="email-err" className="field-err">{errors.email.message}</p>}
+                  </div>
+                </div>
+
+                <div className="field">
+                  <label htmlFor="message">Message</label>
+                  <textarea id="message" placeholder="Parlez-moi de votre projet…" aria-invalid={!!errors.message} aria-describedby={errors.message ? 'message-err' : undefined} {...register('message')} disabled={isSubmitting} />
+                  {errors.message && <p id="message-err" className="field-err">{errors.message.message}</p>}
+                </div>
+
+                <button type="submit" className="btn btn-acc" style={{ minHeight: 56, fontSize: 16 }} disabled={isSubmitting}>
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      Envoi en cours...
+                    </>
+                  ) : (
+                    <>
+                      Envoyer <ArrowRight size={18} aria-hidden="true" />
+                    </>
+                  )}
+                </button>
+                <p style={{ margin: 0, fontSize: 13, color: 'var(--e-muted)', textAlign: 'center' }}>Réponse et devis gratuit sous 24h.</p>
+              </form>
+            )}
+          </div>
+        </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-6 pt-12 pb-24 grid grid-cols-1 md:grid-cols-[1.3fr_1fr] gap-12">
-        <div>
-          {submitStatus === 'success' ? (
-            <div className="bg-green-50 dark:bg-green-900/20 text-green-800 dark:text-green-300 p-4 rounded-md">
-              <p className="font-medium">Message envoyé avec succès!</p>
-              <p className="text-sm mt-1">Merci de m'avoir contacté. Je vous répondrai dès que possible.</p>
-              <button
-                onClick={() => setSubmitStatus('idle')}
-                className="mt-3 text-sm font-medium underline"
-              >
-                Envoyer un autre message
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
-              {submitStatus === 'error' && (
-                <div className="bg-red-50 dark:bg-red-900/20 text-red-800 dark:text-red-300 p-4 rounded-md">
-                  <p className="font-medium">Erreur lors de l'envoi du message</p>
-                  <p className="text-sm mt-1">{errorMessage || "Veuillez réessayer ultérieurement."}</p>
-                </div>
-              )}
-
-              <div className="flex flex-col gap-2">
-                <label htmlFor="name" className="text-sm font-semibold text-foreground">
-                  Nom et prénom
-                </label>
-                <input
-                  id="name"
-                  type="text"
-                  className={`w-full rounded-lg border bg-background px-4 py-3 text-[14.5px] ${
-                    errors.name ? 'border-destructive' : 'border-input'
-                  }`}
-                  placeholder="Votre nom et prénom"
-                  {...register('name')}
-                  disabled={isSubmitting}
-                />
-                {errors.name && (
-                  <p className="text-sm text-destructive">{errors.name.message}</p>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label htmlFor="email" className="text-sm font-semibold text-foreground">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  className={`w-full rounded-lg border bg-background px-4 py-3 text-[14.5px] ${
-                    errors.email ? 'border-destructive' : 'border-input'
-                  }`}
-                  placeholder="vous@exemple.com"
-                  {...register('email')}
-                  disabled={isSubmitting}
-                />
-                {errors.email && (
-                  <p className="text-sm text-destructive">{errors.email.message}</p>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-sm font-semibold text-foreground">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  rows={6}
-                  className={`w-full rounded-lg border bg-background px-4 py-3 text-[14.5px] leading-relaxed resize-none ${
-                    errors.message ? 'border-destructive' : 'border-input'
-                  }`}
-                  placeholder="Parlez-moi de votre projet…"
-                  {...register('message')}
-                  disabled={isSubmitting}
-                />
-                {errors.message && (
-                  <p className="text-sm text-destructive">{errors.message.message}</p>
-                )}
-              </div>
-
-              <button
-                type="submit"
-                className="self-start mt-1 inline-flex items-center justify-center gap-2 rounded-[9px] px-[30px] py-[14px] text-sm font-semibold text-white hover:opacity-90 transition-opacity disabled:opacity-70"
-                style={{ background: "linear-gradient(135deg,#845DF4,#4F46E5)" }}
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Envoi en cours...
-                  </>
-                ) : (
-                  'Envoyer'
-                )}
-              </button>
-            </form>
-          )}
-        </div>
-
-        <div className="flex flex-col gap-3">
-          <div className="bg-muted rounded-2xl p-6 flex items-center gap-4">
-            <div
-              className="w-11 h-11 rounded-[11px] flex items-center justify-center flex-none"
-              style={{ backgroundColor: "rgba(132,93,244,.14)" }}
-            >
-              <Mail className="w-5 h-5" style={{ color: "#845DF4" }} />
-            </div>
-            <div>
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-0.5">
-                Email
-              </div>
-              <div className="font-semibold text-[14.5px] text-foreground">contact@elonemaccioni.fr</div>
-            </div>
+      <section className="wrap" style={{ paddingBottom: 120 }}>
+        <div className="callband">
+          <span className="pulse-ring" aria-hidden="true" />
+          <span className="pulse-ring b" aria-hidden="true" />
+          <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 600 }}>
+            <h2 className="hd" style={{ margin: 0, fontSize: 'clamp(30px, 3.6vw, 46px)', lineHeight: 1.05, letterSpacing: '-0.03em' }}>Un appel rapide ?</h2>
+            <p style={{ margin: 0, fontSize: 18, color: '#B5B3CC' }}>15 minutes gratuites pour cadrer votre projet.</p>
           </div>
-
-          <div className="bg-muted rounded-2xl p-6 flex items-center gap-4">
-            <div
-              className="w-11 h-11 rounded-[11px] flex items-center justify-center flex-none"
-              style={{ backgroundColor: "rgba(101,101,241,.14)" }}
-            >
-              <Phone className="w-5 h-5" style={{ color: "#6565F1" }} />
-            </div>
-            <div>
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-0.5">
-                Téléphone
-              </div>
-              <div className="font-semibold text-[14.5px] text-foreground">+33 6 95 15 80 73</div>
-            </div>
-          </div>
-
-          <div className="bg-muted rounded-2xl p-6 flex items-center gap-4">
-            <div
-              className="w-11 h-11 rounded-[11px] flex items-center justify-center flex-none"
-              style={{ backgroundColor: "rgba(79,70,229,.14)" }}
-            >
-              <MapPin className="w-5 h-5" style={{ color: "#4F46E5" }} />
-            </div>
-            <div>
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-0.5">
-                Localisation
-              </div>
-              <div className="font-semibold text-[14.5px] text-foreground">Paris, France</div>
-            </div>
-          </div>
-
-          <div
-            className="rounded-2xl p-6 flex flex-col gap-2.5 mt-1.5"
-            style={{ background: "linear-gradient(160deg,#5B3FC9,#2C1568)" }}
-          >
-            <h3 className="font-heading font-bold text-lg text-white">Un appel rapide ?</h3>
-            <p className="text-[13.5px] leading-relaxed text-white/80">
-              15 minutes gratuites pour cadrer votre projet.
-            </p>
-            <a
-              href="https://calendly.com/elonemacc/appel-gratuit"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-sm text-white underline mt-1"
-            >
-              Réserver un appel →
-            </a>
-          </div>
+          <a className="btn btn-white" href={CALENDLY} target="_blank" rel="noopener noreferrer" style={{ position: 'relative' }}>
+            Réserver un appel <ArrowRight size={18} aria-hidden="true" />
+          </a>
         </div>
       </section>
     </main>

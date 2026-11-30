@@ -1,4 +1,5 @@
 import { faqs } from "@/components/faq-data"
+import { services } from "@/components/services-data"
 import { serialiserJsonLd } from "@/lib/json-ld"
 
 /**
@@ -10,34 +11,6 @@ import { serialiserJsonLd } from "@/lib/json-ld"
  * `FAQPage` reprend les questions déjà affichées sur la home — les moteurs
  * génératifs citent volontiers des paires question/réponse.
  */
-const services = [
-  {
-    name: "Création de site vitrine",
-    description:
-      "Conception et développement de sites vitrines sur mesure en React et Next.js, ou sous WordPress, pour entreprises et indépendants.",
-  },
-  {
-    name: "Refonte de site web",
-    description:
-      "Refonte complète de sites existants : nouvelle interface, migration technique, amélioration des performances et du référencement.",
-  },
-  {
-    name: "Développement d'application web",
-    description:
-      "Applications métier et outils internes sur mesure en React, Next.js, TypeScript et Node.js. Intégration d'API et de bases de données.",
-  },
-  {
-    name: "Optimisation des performances et SEO technique",
-    description:
-      "Amélioration de la vitesse de chargement, des Core Web Vitals et du référencement technique.",
-  },
-  {
-    name: "IA & automatisation",
-    description:
-      "Intégration d'IA dans des projets web et automatisation de tâches, avec formation des équipes.",
-  },
-]
-
 export function LocalBusinessSchema() {
   const business = {
     "@context": "https://schema.org",
@@ -88,7 +61,7 @@ export function LocalBusinessSchema() {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: s.name,
+          name: s.titre,
           description: s.description,
           areaServed: { "@type": "City", name: "Paris" },
           provider: { "@id": "https://elonemaccioni.fr/#business" },

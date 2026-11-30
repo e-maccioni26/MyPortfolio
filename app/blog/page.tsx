@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 import { getAllPosts } from "@/lib/blog"
 import BlogList from "@/components/blog-list"
+import TitreAnime from "@/components/titre-anime"
 
 export const metadata: Metadata = {
   title: "Blog | Elone Maccioni - Développeur Freelance React/Next.js",
@@ -19,22 +20,19 @@ export default function BlogPage() {
   const posts = getAllPosts()
 
   return (
-    <main className="min-h-screen">
-      <section className="max-w-7xl mx-auto px-6 pt-16 pb-2">
-        <div className="font-mono text-xs font-semibold tracking-wide text-secondary uppercase mb-3.5">
-          Blog
+    <main className="em-page pg-blog">
+      <section style={{ position: "relative", padding: "110px 0 40px" }}>
+        <div className="gridbg" />
+        <div className="wrap" style={{ position: "relative", display: "flex", flexDirection: "column", gap: 28 }}>
+          <span className="eyebrow mono fadein">Blog · veille.log</span>
+          <TitreAnime texte="Veille Tech & IA, documentée chaque semaine" accent={["Tech", "IA,"]} delai={100} pas={70} />
+          <p className="fadein" style={{ animationDelay: "600ms", margin: 0, maxWidth: 600, fontSize: 19, lineHeight: 1.6, color: "var(--e-muted)" }}>
+            Toute l’actualité de l’IA et de la tech au même endroit, documentée chaque semaine.
+          </p>
         </div>
-        <h1 className="text-4xl md:text-[42px] font-extrabold font-heading leading-tight text-foreground tracking-tight mb-3.5 max-w-2xl">
-          Veille Tech &amp; IA, documentée chaque semaine
-        </h1>
-        <p className="text-base md:text-lg leading-relaxed text-muted-foreground max-w-2xl">
-          Retrouver toute l'actualité IA et sur la Tech au même endroit.
-        </p>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 pt-8 pb-24">
-        <BlogList posts={posts} />
-      </section>
+      <BlogList posts={posts} />
     </main>
   )
 }

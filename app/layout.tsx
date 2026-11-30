@@ -1,17 +1,19 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Inter, Outfit, JetBrains_Mono } from "next/font/google"
 import Script from "next/script"
 import "./globals.css"
+import "./refonte.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import Footer from "@/components/footer"
-import TransparentMainNavbar from "@/components/transparent-main-navbar"
+import SiteNav from "@/components/nav/site-nav"
+import SiteFooter from "@/components/site-footer"
+import { projects } from "@/components/projects-data"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Analytics } from '@vercel/analytics/next';
 
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-const outfit = Outfit({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-outfit" })
+const outfit = Outfit({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-outfit" })
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-jetbrains-mono" })
 
 export const metadata: Metadata = {
@@ -47,16 +49,23 @@ export const metadata: Metadata = {
   // Pas de canonical ici : une valeur par défaut serait héritée par toute page
   // qui n'en définit pas, et la déclarerait copie de l'accueil.
   icons: {
-    icon: '/icon.png', 
-    shortcut: '/favicon.ico', 
-    apple: '/apple-icon.png', 
-    other: {
-      rel: 'icon', 
-      url: '/favicon-32x32.png',
-      sizes: '32x32'
-    },
-  }
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/site.webmanifest",
 }
+
+export const viewport: Viewport = { themeColor: "#14122B" }
+
+// La navigation tourne dans le navigateur : on ne lui passe que ce qu'elle affiche.
+// Les derniers projets ajoutés sont en fin de liste.
+const projetsRecents = projects
+  .slice(-3)
+  .reverse()
+  .map(({ nom, type, link, thumbnail }) => ({ nom, type, link, thumbnail }))
 
 export default function RootLayout({
   children,
@@ -81,7 +90,7 @@ export default function RootLayout({
         {/* End Google Tag Manager */}
       </head>
       <body
-        className={`${inter.variable} ${outfit.variable} ${jetbrainsMono.variable} font-sans bg-background text-foreground flex flex-col min-h-screen pt-16`}
+        className={`${inter.variable} ${outfit.variable} ${jetbrainsMono.variable} font-sans bg-background text-foreground flex flex-col min-h-screen`}
       >
         {/* Google Tag Manager (noscript) */}
         <noscript>
@@ -94,9 +103,10 @@ export default function RootLayout({
         </noscript>
         {/* End Google Tag Manager (noscript) */}
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
-          <TransparentMainNavbar />
+          <div className="progress" aria-hidden="true" />
+          <SiteNav projets={projetsRecents} total={projects.length} />
           <div className="flex-grow">{children}</div>
-          <Footer />
+          <SiteFooter />
         </ThemeProvider>
         <SpeedInsights />
         <Analytics />

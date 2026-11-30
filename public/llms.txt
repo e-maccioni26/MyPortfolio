@@ -6,7 +6,7 @@ Ce site contient le portfolio d'Elone Maccioni, ses services, ses projets client
 
 ## Services
 
-- [Mes services](https://elonemaccioni.fr/mes-services): création de site vitrine, refonte de site web, application web (SaaS), optimisation des performances et SEO technique, intégration d'IA et automatisation.
+- [Mes services](https://elonemaccioni.fr/mes-services): sites vitrines (création et refonte), applications sur mesure (CRM, back-offices, outils internes), apps iOS et Android avec React Native et Expo, performance et SEO technique.
 - [Contact et devis](https://elonemaccioni.fr/contact): demande de devis gratuit, réponse sous 24 h.
 
 ## Projets

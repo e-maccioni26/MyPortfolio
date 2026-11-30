@@ -1,10 +1,11 @@
-import { ThemeToggle } from "@/components/theme-toggle"
 import { projects } from "@/components/projects-data"
 import Image from "next/image"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Metadata } from "next"
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react"
 import Breadcrumb from "@/components/breadcrumb"
-import BlogContactCta from "@/components/blog-contact-cta"
+import TitreAnime from "@/components/titre-anime"
 import { StructuredData } from "@/app/components/structured-data"
 
 export function generateStaticParams() {
@@ -53,18 +54,39 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
+/** Compare deux intitulés sans tenir compte de la casse ni de la ponctuation. */
+const normaliser = (t: string) => t.toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, " ").trim()
+
+/** Regroupe les phrases deux par deux : les descriptions sont écrites d'un seul bloc. */
+function enParagraphes(texte: string): string[] {
+  const phrases = texte.split(/(?<=[.!?])\s*(?=[A-ZÀ-ÝÉ])/).filter(Boolean)
+  const blocs: string[] = []
+  for (let i = 0; i < phrases.length; i += 2) blocs.push(phrases.slice(i, i + 2).join(" "))
+  return blocs
+}
+
+/** « Titre : détail » devient un titre et un texte ; une phrase sans « : » reste un texte seul. */
+function separer(point: string): { titre?: string; texte: string } {
+  const i = point.indexOf(" : ")
+  return i > 0 && i < 70 ? { titre: point.slice(0, i), texte: point.slice(i + 3) } : { texte: point }
+}
+
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const project = projects.find((p) => p.link.endsWith(slug))
+  const index = projects.findIndex((p) => p.link.endsWith(slug))
 
-  if (!project) {
+  if (index === -1) {
     notFound()
   }
 
+  const project = projects[index]
+  const suivant = projects[(index + 1) % projects.length]
+  const statut = project.enCours ? "En cours" : project.perso ? "Projet personnel" : "Livré"
+  const accentDernierMot = project.nom.split(" ").slice(-1)
+
   return (
-    <main className="min-h-screen p-6">
-      <ThemeToggle />
-      <div className="max-w-4xl mx-auto space-y-12 py-12">
+    <main className="em-page pg-detail">
+      <section className="wrap" style={{ paddingTop: 48, paddingBottom: 64, display: "flex", flexDirection: "column", gap: 36 }}>
         <Breadcrumb
           items={[
             { name: "Accueil", path: "/" },
@@ -72,91 +94,170 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             { name: project.title, path: project.link },
           ]}
         />
+        <div className="fadein" style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+          {project.enCours && (
+            <span className="tag" style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+              <span className="dot" />
+              En cours
+            </span>
+          )}
+          <span className="tag">{project.type}</span>
+        </div>
+        <TitreAnime
+          texte={project.nom}
+          accent={accentDernierMot}
+          delai={100}
+          pas={100}
+          suffixe={
+            // L'intitulé complet (mots-clés techniques et métier) reste dans le <h1> : les moteurs le lisent, le grand titre reste court.
+            normaliser(project.title) !== normaliser(project.nom) && (
+              <span className="mono fadein" style={{ display: "block", marginTop: 24, maxWidth: 820, fontSize: 15, fontWeight: 400, lineHeight: 1.5, letterSpacing: 0, color: "var(--e-muted)", animationDelay: "600ms" }}>
+                {project.title}
+              </span>
+            )
+          }
+        />
+        <p className="fadein" style={{ animationDelay: "500ms", margin: 0, maxWidth: 700, fontSize: 22, lineHeight: 1.5, color: "var(--e-muted)" }}>
+          {project.resume}
+        </p>
+        <dl className="meta fadein" style={{ animationDelay: "700ms", margin: 0 }}>
+          {[
+            ["Nature", project.type],
+            ["Stack", project.technologies.slice(0, 3).join(", ")],
+            ["Rôle", "Conception et développement"],
+            ["Statut", statut],
+          ].map(([label, valeur]) => (
+            <div key={label}>
+              <dt className="mono" style={{ fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--e-muted)" }}>
+                {label}
+              </dt>
+              <dd className="hd" style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>
+                {valeur}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {(project.demoLink || project.githubLink) && (
+          <div className="fadein" style={{ animationDelay: "800ms", display: "flex", flexWrap: "wrap", gap: 14 }}>
+            {project.demoLink && (
+              <a className="btn btn-acc" href={project.demoLink} target="_blank" rel="noopener noreferrer">
+                Voir le site <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+            )}
+            {project.githubLink && (
+              <a className="btn btn-ghost" href={project.githubLink} target="_blank" rel="noopener noreferrer">
+                Code sur GitHub <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        )}
+      </section>
 
-        <section className="space-y-4">
-          <h1 className="text-4xl font-bold">{project.title}</h1>
-          {/* Une vraie image et non un background-image : elle porte un alt que
-              Google indexe, et priority en fait l'élément chargé en premier (LCP). */}
-          <div className="relative w-full h-80 bg-muted rounded-lg overflow-hidden">
+      <section className="wrap" style={{ paddingBottom: 140 }}>
+        <div className="shot">
+          {/* Une vraie image et non un background-image : elle porte un alt que Google indexe. */}
+          <div style={{ position: "relative", aspectRatio: "16 / 10" }}>
             <Image
               src={project.thumbnail}
               alt={`Aperçu du projet ${project.title}`}
               fill
               priority
-              sizes="(max-width: 896px) 100vw, 896px"
-              className="object-cover object-center"
+              sizes="(max-width: 1240px) 100vw, 1240px"
+              style={{ objectFit: "cover", objectPosition: "top" }}
             />
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="space-y-6">
-          <h2 className="text-2xl font-semibold">À propos du projet</h2>
-          <p className="text-muted-foreground">
-            {project.longDescription}
-          </p>
-        </section>
-
-        <section className="space-y-6">
-          <h2 className="text-2xl font-semibold">Technologies utilisées</h2>
-          <div className="flex flex-wrap gap-2">
-            {project.technologies.map((tech, i) => (
-              <span key={i} className="px-3 py-1 bg-muted text-sm rounded-full">
-                {tech}
-              </span>
-            ))}
+      {project.longDescription && (
+        <section className="wrap" style={{ paddingBottom: 140 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 56 }}>
+            <div className="reveal" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+              <span className="eyebrow mono">À propos du projet</span>
+              <h2 className="h2 hd">
+                {project.type.split(" · ")[0]}
+                <br />
+                <span className="acc">en détail.</span>
+              </h2>
+            </div>
+            <div className="reveal" style={{ gridColumn: "span 2", display: "flex", flexDirection: "column", gap: 22, fontSize: 19, lineHeight: 1.7, color: "var(--e-muted)" }}>
+              {enParagraphes(project.longDescription).map((bloc, i) => (
+                <p key={i} style={{ margin: 0 }}>
+                  {bloc}
+                </p>
+              ))}
+            </div>
           </div>
         </section>
+      )}
 
-        {project.features && (
-          <section className="space-y-6">
-            <h2 className="text-2xl font-semibold">Fonctionnalités clés</h2>
-            <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-              {project.features.map((feature, index) => (
-                <li key={index}>{feature}</li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {(project.githubLink || project.demoLink) && (
-          <section className="space-y-6">
-            <h2 className="text-2xl font-semibold">Liens</h2>
-            <div className="flex flex-wrap gap-4">
-              {project.githubLink && (
-                <a 
-                  href={project.githubLink} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="px-4 py-2 bg-black text-white dark:bg-white dark:text-black rounded-md hover:opacity-90 transition-opacity inline-flex items-center gap-2"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
-                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
-                  </svg>
-                  GitHub
-                </a>
-              )}
-              {project.demoLink && (
-                <a 
-                  href={project.demoLink} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="px-4 py-2 bg-primary text-primary-foreground rounded-md hover:opacity-90 transition-opacity inline-flex items-center gap-2"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                  Voir le site
-                </a>
-              )}
+      {project.features && project.features.length > 0 && (
+        <section style={{ background: "var(--e-surface)", padding: "120px 0" }}>
+          <div className="wrap">
+            <div className="reveal" style={{ display: "flex", flexDirection: "column", gap: 18, marginBottom: 56 }}>
+              <span className="eyebrow mono">Points clés</span>
+              <h2 className="h2 hd">
+                Ce qui fait <span className="acc">la différence.</span>
+              </h2>
             </div>
-          </section>
-        )}
+            <ul className="reveal" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 24 }}>
+              {project.features.map((f) => {
+                const { titre, texte } = separer(f)
+                return (
+                  <li key={f} className="hl">
+                    <span className="ico" aria-hidden="true">
+                      <Check size={22} />
+                    </span>
+                    {titre && (
+                      <h3 className="hd" style={{ margin: 0, fontSize: 24 }}>
+                        {titre}
+                      </h3>
+                    )}
+                    <p style={{ margin: 0, color: "var(--e-muted)", lineHeight: 1.6 }}>{texte}</p>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
 
-        <BlogContactCta />
-      </div>
+      <section className="wrap" style={{ paddingTop: 120, paddingBottom: 140 }}>
+        <div className="reveal" style={{ marginBottom: 40 }}>
+          <span className="eyebrow mono">Technologies utilisées</span>
+        </div>
+        <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", gap: 14 }}>
+          {project.technologies.map((t, i) => (
+            <li key={t} className="st" style={{ animationDelay: `${300 + i * 90}ms` }}>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="wrap reveal" style={{ paddingBottom: 140 }}>
+        <span className="eyebrow mono" style={{ display: "block", marginBottom: 24 }}>
+          Projet suivant
+        </span>
+        <Link className="next" href={suivant.link}>
+          <div style={{ padding: "clamp(28px, 5vw, 56px)", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 40 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <span className="mono" style={{ fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: "#B9A6FA" }}>
+                {suivant.type}
+              </span>
+              <span className="hd" style={{ fontSize: "clamp(34px, 4vw, 56px)", fontWeight: 600, lineHeight: 1, letterSpacing: "-0.03em" }}>
+                {suivant.nom}
+              </span>
+            </div>
+            <span className="arr" aria-hidden="true">
+              <ArrowRight size={28} />
+            </span>
+          </div>
+          <div style={{ position: "relative", minHeight: 360, overflow: "hidden" }}>
+            <Image src={suivant.thumbnail} alt="" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "top" }} />
+          </div>
+        </Link>
+      </section>
 
       <StructuredData
         type="Project"

@@ -72,10 +72,6 @@ export default async function BlogArticlePage({
     .sort((a, b) => (a.frontmatter.category === post.frontmatter.category ? -1 : 1))
     .slice(0, 2)
 
-  const initials = post.frontmatter.author
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
 
   return (
     <main className="min-h-screen">
@@ -99,9 +95,8 @@ export default async function BlogArticlePage({
           </h1>
 
           <div className="flex items-center gap-3.5 mb-10">
-            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#845DF4] to-[#4F46E5] flex items-center justify-center font-heading font-bold text-[15px] text-white">
-              {initials}
-            </div>
+            {/* Symbole « e. » du logo : le nom de l’auteur est écrit juste à côté. */}
+            <Image src="/favicon.svg" alt="" width={44} height={44} />
             <div>
               <div className="font-semibold text-sm text-foreground">{post.frontmatter.author}</div>
               <div className="font-mono text-xs text-muted-foreground">

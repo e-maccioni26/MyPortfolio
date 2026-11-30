@@ -68,3 +68,19 @@ export function formatBlogDate(date: string): string {
     timeZone: "UTC",
   }).format(parsed)
 }
+
+/** « 2026-09-16 » devient « 16.09 » : puces du terminal et du bandeau d'actualités. */
+export function jourMois(date: string): string {
+  return parseBlogDate(date) ? `${date.slice(8, 10)}.${date.slice(5, 7)}` : date
+}
+
+const HABILLAGE_CATEGORIE: Record<string, { classe: string; glyph: string }> = {
+  "Développement Web": { classe: "c-dev", glyph: "</>" },
+  "IA Générative": { classe: "c-ia", glyph: "AI" },
+  "Veille Tech Quotidienne": { classe: "c-veille", glyph: ">_" },
+}
+
+/** Couleur et pictogramme de la couverture d'un article, selon sa catégorie. */
+export function habillageCategorie(categorie: string): { classe: string; glyph: string } {
+  return HABILLAGE_CATEGORIE[categorie] ?? HABILLAGE_CATEGORIE["Développement Web"]
+}
