@@ -8,6 +8,8 @@ export interface BlogPostFrontmatter {
   author: string
   coverImage?: string
   sources?: string[]
+  /** Mots-clés facultatifs, affichés sous l'article et pris en compte par la recherche. */
+  tags?: string[]
 }
 
 export interface BlogPost {
@@ -54,7 +56,7 @@ export function tronquer(texte: string, max = 155): string {
   return texte.slice(0, max - 1).replace(/\s+\S*$/, "") + "…"
 }
 
-export function formatBlogDate(date: string): string {
+export function formatBlogDate(date: string, mois: "long" | "short" = "long"): string {
   const parsed = parseBlogDate(date)
 
   // Une date invalide ne doit jamais faire planter la page : on affiche la
@@ -63,7 +65,7 @@ export function formatBlogDate(date: string): string {
 
   return new Intl.DateTimeFormat("fr-FR", {
     day: "numeric",
-    month: "long",
+    month: mois,
     year: "numeric",
     timeZone: "UTC",
   }).format(parsed)
@@ -83,4 +85,29 @@ const HABILLAGE_CATEGORIE: Record<string, { classe: string; glyph: string }> = {
 /** Couleur et pictogramme de la couverture d'un article, selon sa catégorie. */
 export function habillageCategorie(categorie: string): { classe: string; glyph: string } {
   return HABILLAGE_CATEGORIE[categorie] ?? HABILLAGE_CATEGORIE["Développement Web"]
+}
+
+/** Temps de lecture arrondi, à 230 mots par minute. */
+export function minutesDeLecture(texte: string): number {
+  const mots = texte.split(/\s+/).filter((m) => /[\p{L}\p{N}]/u.test(m)).length
+  return Math.max(1, Math.round(mots / 230))
+}
+
+/** Articles proposés en fin de lecture : la même catégorie d'abord, puis les plus récents. */
+export function articlesLies(tous: BlogPost[], courant: BlogPost, combien = 3): BlogPost[] {
+  const autres = tous.filter((p) => p.slug !== courant.slug)
+  const meme = (p: BlogPost) => p.frontmatter.category === courant.frontmatter.category
+  return [...autres.filter(meme), ...autres.filter((p) => !meme(p))].slice(0, combien)
+}
+
+/** Textes de l'appel à l'action en fin d'article. */
+const APPELS = {
+  defaut: "Un projet web en tête ? Parlons-en.",
+  /** Clé : nom exact d'une catégorie. */
+  categories: {} as Record<string, string>,
+  motsCles: [{ motif: /\b(php|wordpress)\b/i, texte: "Votre site tourne sur PHP ou WordPress ? Je vérifie et je mets à jour pour vous." }],
+}
+
+export function texteAppel(titre: string, categorie: string): string {
+  return APPELS.motsCles.find((m) => m.motif.test(titre))?.texte ?? APPELS.categories[categorie] ?? APPELS.defaut
 }

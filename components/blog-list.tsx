@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Search } from "lucide-react"
@@ -59,11 +59,20 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
   const [page, setPage] = useState(1)
   const grilleRef = useRef<HTMLDivElement>(null)
 
+  // Liens venus d'un article (?categorie=… ou ?recherche=…), lus après le chargement :
+  // la page reste statique et le HTML du serveur contient tous les articles.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const demandee = params.get("categorie")
+    if (demandee && categories.includes(demandee)) setCategorie(demandee)
+    setRecherche(params.get("recherche") ?? "")
+  }, [categories])
+
   const q = recherche.trim().toLowerCase()
   const filtres = posts.filter(
     (p) =>
       (categorie === TOUS || p.frontmatter.category === categorie) &&
-      (!q || `${p.frontmatter.title} ${p.frontmatter.excerpt}`.toLowerCase().includes(q))
+      (!q || `${p.frontmatter.title} ${p.frontmatter.excerpt} ${p.frontmatter.tags?.join(" ") ?? ""}`.toLowerCase().includes(q))
   )
 
   // L'article à la une sort de la pagination : seuls les suivants défilent.

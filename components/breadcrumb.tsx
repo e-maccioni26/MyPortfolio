@@ -8,7 +8,7 @@ const SITE = "https://elonemaccioni.fr"
  * le balisage ne peut pas décrire autre chose que ce que la page affiche.
  * Le dernier élément est la page courante (non cliquable).
  */
-export default function Breadcrumb({ items, className = "" }: { items: { name: string; path: string }[]; className?: string }) {
+export default function Breadcrumb({ items, className = "", courant }: { items: { name: string; path: string }[]; className?: string; courant?: string }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -29,7 +29,7 @@ export default function Breadcrumb({ items, className = "" }: { items: { name: s
           return (
             <li key={item.path} className={`flex items-center gap-2.5 ${derniere ? "min-w-0" : "flex-none"}`}>
               {derniere ? (
-                <span aria-current="page" className="text-secondary truncate">{item.name}</span>
+                <span aria-current="page" className="text-secondary truncate">{courant ?? item.name}</span>
               ) : (
                 <>
                   <Link href={item.path} className="hover:text-secondary transition-colors">{item.name}</Link>

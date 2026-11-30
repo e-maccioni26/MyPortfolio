@@ -3,13 +3,16 @@ import Link from "next/link"
 import Image from "next/image"
 import { ExternalLink } from "lucide-react"
 import { notFound } from "next/navigation"
-import { getAllPosts, getPostBySlug, getPostSlugs, getHeadings, formatBlogDate, renderMarkdownToHtml } from "@/lib/blog"
-import { BlogCategoryBadge } from "@/components/blog-category-badge"
-import BlogLinkedinCta from "@/components/blog-linkedin-cta"
-import BlogContactCta from "@/components/blog-contact-cta"
+import { getAllPosts, getPostBySlug, getPostSlugs } from "@/lib/blog"
+import { articlesLies, formatBlogDate, minutesDeLecture, texteAppel, tronquer } from "@/lib/blog-utils"
+import { rendreArticle } from "@/lib/article-html"
 import Breadcrumb from "@/components/breadcrumb"
-import { tronquer } from "@/lib/blog-utils"
+import Partage from "@/components/article/partage"
+import AidesLecture from "@/components/article/aides-lecture"
+import { SommaireLateral, SommaireMobile } from "@/components/article/sommaire"
+import { ALireAussi, AppelFinal, BandeauVeille, CarteAuteur } from "@/components/article/fin-article"
 import { ArticleSchema } from "@/app/components/article-schema"
+import "./article.css"
 
 export async function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }))
@@ -65,154 +68,121 @@ export default async function BlogArticlePage({
   if (!slugs.includes(slug)) notFound()
 
   const post = getPostBySlug(slug)
-  const headings = getHeadings(post.content)
-  const articleHtml = await renderMarkdownToHtml(post.content)
-  const related = getAllPosts()
-    .filter((p) => p.slug !== slug)
-    .sort((a, b) => (a.frontmatter.category === post.frontmatter.category ? -1 : 1))
-    .slice(0, 2)
-
+  const { title, category, date, author, coverImage, sources, tags } = post.frontmatter
+  const { html, titres } = await rendreArticle(post.content)
+  const url = `https://elonemaccioni.fr/blog/${slug}`
+  const minutes = minutesDeLecture(post.content)
 
   return (
-    <main className="min-h-screen">
+    <main className="em-page pg-article">
       <ArticleSchema slug={slug} frontmatter={post.frontmatter} />
 
-      <div className="max-w-3xl mx-auto px-6 pt-16 pb-24">
-        <div>
-          <Breadcrumb
-            className="mb-5"
-            items={[
-              { name: "Accueil", path: "/" },
-              { name: "Blog", path: "/blog" },
-              { name: post.frontmatter.title, path: `/blog/${slug}` },
-            ]}
-          />
-
-          <BlogCategoryBadge category={post.frontmatter.category} className="mb-5" />
-
-          <h1 className="text-3xl md:text-[42px] font-extrabold font-heading leading-tight text-foreground tracking-tight mb-5">
-            {post.frontmatter.title}
-          </h1>
-
-          <div className="flex items-center gap-3.5 mb-10">
-            {/* Symbole « e. » du logo : le nom de l’auteur est écrit juste à côté. */}
-            <Image src="/favicon.svg" alt="" width={44} height={44} />
-            <div>
-              <div className="font-semibold text-sm text-foreground">{post.frontmatter.author}</div>
-              <div className="font-mono text-xs text-muted-foreground">
-                {formatBlogDate(post.frontmatter.date)}
+      <article>
+        <header className="wrap art-tete">
+          <div className="art-col">
+            <Breadcrumb
+              className="art-fil"
+              courant={category}
+              items={[
+                { name: "Accueil", path: "/" },
+                { name: "Blog", path: "/blog" },
+                { name: title, path: `/blog/${slug}` },
+              ]}
+            />
+            <div className="art-meta">
+              <Link className="art-cat" href={`/blog?categorie=${encodeURIComponent(category)}`}>
+                {category}
+              </Link>
+              <time dateTime={date}>
+                <span className="art-long">{formatBlogDate(date)}</span>
+                <span className="art-court">{formatBlogDate(date, "short")}</span>
+              </time>
+              <i aria-hidden="true" />
+              <span>
+                {minutes} min<span className="art-long"> de lecture</span>
+              </span>
+            </div>
+            <h1 className="art-h1 hd">{title}</h1>
+            <div className="art-auteur">
+              <div className="art-qui">
+                <span className="art-av" aria-hidden="true">
+                  EM
+                </span>
+                <span>
+                  <span className="art-qui-nom">{author}</span>
+                  <span className="art-qui-role">Développeur web freelance</span>
+                </span>
               </div>
+              <Partage variante="ligne" url={url} titre={title} />
             </div>
           </div>
+        </header>
 
-          {post.frontmatter.coverImage ? (
-            <div className="relative h-56 md:h-[340px] rounded-2xl overflow-hidden mb-12">
-              <Image
-                src={post.frontmatter.coverImage}
-                alt={post.frontmatter.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 768px"
-                className="object-cover"
-                preload
-              />
+        {coverImage && (
+          <div className="wrap">
+            <div className="art-col art-couverture">
+              <Image src={coverImage} alt={title} fill sizes="(max-width: 924px) 100vw, 860px" preload />
             </div>
-          ) : (
-            <div className="h-56 md:h-[340px] rounded-2xl bg-[repeating-linear-gradient(135deg,hsl(var(--accent)),hsl(var(--accent))_14px,hsl(var(--secondary)/0.15)_14px,hsl(var(--secondary)/0.15)_28px)] flex items-center justify-center font-mono text-xs text-secondary mb-12">
-              image de couverture
-            </div>
-          )}
-        </div>
+          </div>
+        )}
 
-        <div className="grid md:grid-cols-[200px_1fr] gap-14">
-          {/* Rendu même sans sommaire : l'aside porte aussi l'encart LinkedIn, et
-              une colonne absente ferait basculer l'article dans la piste de 200px. */}
-          <aside className="hidden md:flex flex-col sticky top-24 self-start font-medium text-[13px] text-muted-foreground">
-            {headings.length > 0 && (
-              <div className="flex flex-col gap-2.5">
-                <div className="font-mono text-[11px] font-semibold text-foreground uppercase tracking-wide mb-1.5">
-                  Sommaire
-                </div>
-                {headings.map((heading) => (
-                  <a
-                    key={heading.slug}
-                    href={`#${heading.slug}`}
-                    className={heading.depth === 3 ? "pl-3 hover:text-secondary transition-colors" : "hover:text-secondary transition-colors"}
-                  >
-                    {heading.text}
-                  </a>
-                ))}
-              </div>
+        <div className="wrap art-grille">
+          <aside className="art-cote">{titres.length > 0 && <SommaireLateral titres={titres} />}</aside>
+
+          <div className="art-corps">
+            {titres.length > 0 && <SommaireMobile titres={titres} />}
+            <div className="art-prose" dangerouslySetInnerHTML={{ __html: html }} />
+
+            {sources && sources.length > 0 && (
+              <section className="art-sources">
+                <h2 className="hd">Sources</h2>
+                <ul>
+                  {sources.map((source) => {
+                    let nom = source
+                    try {
+                      nom = new URL(source).hostname.replace(/^www\./, "")
+                    } catch {
+                      // Adresse invalide : on affiche la chaîne brute.
+                    }
+                    return (
+                      <li key={source}>
+                        <a href={source} target="_blank" rel="noopener noreferrer nofollow">
+                          <ExternalLink size={16} aria-hidden="true" />
+                          {nom}
+                        </a>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </section>
             )}
 
-            <BlogLinkedinCta variant="sidebar" />
-          </aside>
-
-          <div className="min-w-0">
-            <article className="article-prose" dangerouslySetInnerHTML={{ __html: articleHtml }} />
-            <BlogContactCta />
-            <BlogLinkedinCta variant="card" />
-          </div>
-        </div>
-
-        {post.frontmatter.sources && post.frontmatter.sources.length > 0 && (
-          <div className="mt-14">
-            <h2 className="text-xl md:text-2xl font-bold font-heading text-foreground mb-6">Sources</h2>
-            <ul className="flex flex-col gap-2.5">
-              {post.frontmatter.sources.map((url) => {
-                let label = url
-                try {
-                  label = new URL(url).hostname.replace(/^www\./, "")
-                } catch {
-                  // URL invalide : on affiche la chaîne brute
-                }
-                return (
-                  <li key={url}>
-                    <a
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      className="inline-flex items-center gap-2 bg-muted rounded-xl px-4 py-3 font-medium text-sm text-secondary hover:text-primary transition-colors break-all"
-                    >
-                      <ExternalLink className="w-4 h-4 flex-none" />
-                      {label}
-                    </a>
+            {tags && tags.length > 0 && (
+              <ul className="art-tags" aria-label="Mots-clés">
+                {tags.map((tag) => (
+                  <li key={tag}>
+                    <Link href={`/blog?recherche=${encodeURIComponent(tag)}`}>#{tag}</Link>
                   </li>
-                )
-              })}
-            </ul>
-          </div>
-        )}
+                ))}
+              </ul>
+            )}
 
-        <div className="mt-16 pt-8 border-t border-border flex items-center justify-between flex-wrap gap-4">
-          <BlogCategoryBadge category={post.frontmatter.category} />
-          <Link href="/blog" className="font-semibold text-[13px] text-secondary hover:text-primary transition-colors">
-            ← Retour au blog
-          </Link>
+            <CarteAuteur nom={author} />
+          </div>
+
+          <aside className="art-cote">
+            <p className="art-lbl">Partager</p>
+            <Partage variante="colonne" url={url} titre={title} />
+          </aside>
         </div>
 
-        {related.length > 0 && (
-          <div className="mt-14">
-            <h2 className="text-xl md:text-2xl font-bold font-heading text-foreground mb-6">À lire aussi</h2>
-            <div className="grid sm:grid-cols-2 gap-6">
-              {related.map((p) => (
-                <Link
-                  key={p.slug}
-                  href={`/blog/${p.slug}`}
-                  className="bg-muted rounded-2xl p-6 flex flex-col gap-3 no-underline hover:opacity-90 transition-opacity"
-                >
-                  <BlogCategoryBadge category={p.frontmatter.category} className="self-start" />
-                  <h3 className="text-lg font-bold font-heading leading-tight text-foreground m-0">
-                    {p.frontmatter.title}
-                  </h3>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {formatBlogDate(p.frontmatter.date)}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
+        <Partage variante="barre" url={url} titre={title} />
+      </article>
+
+      <BandeauVeille />
+      <ALireAussi articles={articlesLies(getAllPosts(), post)} />
+      <AppelFinal texte={texteAppel(title, category)} />
+      <AidesLecture />
     </main>
   )
 }
