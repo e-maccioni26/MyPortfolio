@@ -51,7 +51,7 @@ export default function Home() {
         <div className="wrap herogrid" style={{ position: "relative", display: "grid", gridTemplateColumns: "minmax(0, 1.35fr) minmax(0, 1fr)", gap: 56, alignItems: "center" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
             <TitreAnime
-              texte="Des sites et des apps qui font avancer votre activité."
+              texte="Des sites et des apps qui Boost votre activité."
               accent={["apps"]}
               accent2={["avancer"]}
               delai={120}
@@ -59,13 +59,13 @@ export default function Home() {
                 // La pastille est dans le <h1> : le métier et la ville y sont lus par les moteurs et les IA.
                 <span className="fadein mono" style={{ display: "flex", width: "fit-content", maxWidth: "100%", alignItems: "center", gap: 10, padding: "8px 14px", border: "1px solid var(--e-line)", background: "var(--e-card)", borderRadius: 999, fontSize: 13, lineHeight: 1.4, letterSpacing: 0, fontWeight: 400, color: "var(--e-muted)", marginBottom: 32 }}>
                   <span className="dot" style={{ flex: "none" }} />
-                  Développeur web freelance à Paris · Disponible pour de nouveaux projets
+                  Développeur web freelance sur Paris
                 </span>
               }
             />
             <HeroRoles />
             <p className="fadein" style={{ animationDelay: "1050ms", margin: 0, maxWidth: 560, fontSize: 19, lineHeight: 1.6, color: "var(--e-muted)" }}>
-              Je conçois et développe des sites vitrines, des applications métier et des apps mobiles pour les entreprises et les indépendants. Du cahier des charges à la mise en ligne, avec un œil sur le SEO.
+              Je conçois et développe des sites vitrines, des applications métier et des apps mobiles pour les entreprises et les indépendants.
             </p>
             <div className="fadein hero-ctas" style={{ animationDelay: "1200ms", display: "flex", flexWrap: "wrap", gap: 14 }}>
               <a className="btn btn-acc" href="#projets">

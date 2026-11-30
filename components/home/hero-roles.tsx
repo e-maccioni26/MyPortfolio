@@ -5,7 +5,7 @@ import { useEffect, useState } from "react"
 // Le premier rôle est celui que lisent les moteurs et les IA : il porte le
 // métier et la ville, et il est déjà affiché dans le HTML du serveur.
 const ROLES = [
-  "Développeur web freelance à Paris",
+  "Développeur web freelance sur Paris",
   "Chef de projet digital",
   "React · Next.js · React Native",
   "Performance & SEO",
