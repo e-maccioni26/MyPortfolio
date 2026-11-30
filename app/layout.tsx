@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Inter, Outfit, JetBrains_Mono } from "next/font/google"
+import localFont from "next/font/local"
 import Script from "next/script"
 import "./globals.css"
 import "./refonte.css"
@@ -12,9 +12,11 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Analytics } from '@vercel/analytics/next';
 
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-const outfit = Outfit({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-outfit" })
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-jetbrains-mono" })
+// Polices variables hébergées dans le dépôt (sous-ensemble latin, licence OFL) :
+// le build ne dépend plus de Google Fonts.
+const inter = localFont({ src: "./fonts/inter-latin.woff2", weight: "100 900", variable: "--font-inter" })
+const outfit = localFont({ src: "./fonts/outfit-latin.woff2", weight: "500 800", variable: "--font-outfit" })
+const jetbrainsMono = localFont({ src: "./fonts/jetbrains-mono-latin.woff2", weight: "400 600", variable: "--font-jetbrains-mono" })
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://elonemaccioni.fr"),

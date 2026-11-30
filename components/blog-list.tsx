@@ -25,7 +25,7 @@ function Couverture({ post, featured }: { post: BlogPost; featured?: boolean }) 
           src={coverImage}
           alt={title}
           fill
-          priority={featured}
+          preload={featured}
           sizes={featured ? "(max-width: 1000px) 100vw, 45vw" : "(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"}
           style={{ objectFit: "cover" }}
         />

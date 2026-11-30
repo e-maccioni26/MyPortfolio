@@ -161,7 +161,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               src={project.thumbnail}
               alt={`Aperçu du projet ${project.title}`}
               fill
-              priority
+              preload
               sizes="(max-width: 1240px) 100vw, 1240px"
               style={{ objectFit: "cover", objectPosition: "top" }}
             />
