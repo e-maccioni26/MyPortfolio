@@ -30,4 +30,4 @@ Ce site contient le portfolio d'Elone Maccioni, ses services, ses projets client
 ## Optionnel
 
 - [Mentions légales](https://elonemaccioni.fr/mentions-legales)
-- [Politique de confidentialité](https://elonemaccioni.fr/politique-confidentialite)
+- [Politique de confidentialité](https://elonemaccioni.fr/politique-de-confidentialite)

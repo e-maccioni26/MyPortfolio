@@ -4,7 +4,7 @@ import PageLegale, { EMAIL, type ArticleLegal } from "@/components/page-legale"
 export const metadata: Metadata = {
   title: "Politique de confidentialité | Elone Maccioni",
   description: "Politique de confidentialité du site elonemaccioni.fr : données personnelles, cookies et droits des utilisateurs.",
-  alternates: { canonical: "https://elonemaccioni.fr/politique-confidentialite" },
+  alternates: { canonical: "https://elonemaccioni.fr/politique-de-confidentialite" },
 }
 
 const ARTICLES: ArticleLegal[] = [

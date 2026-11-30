@@ -93,7 +93,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </p>
           <p id="cc-texte" className="cc-texte">
             Avec votre accord, j’utilise Google Analytics pour savoir quelles pages sont consultées. Ses cookies ne sont déposés que si vous acceptez.
-            Vous pouvez changer d’avis avec « Gérer les cookies », en bas de page. <Link href="/politique-confidentialite">En savoir plus</Link>
+            Vous pouvez changer d’avis avec « Gérer les cookies », en bas de page. <Link href="/politique-de-confidentialite">En savoir plus</Link>
           </p>
           {/* Deux boutons identiques : refuser doit être aussi simple qu’accepter. */}
           <div className="cc-choix">

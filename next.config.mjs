@@ -39,6 +39,11 @@ const nextConfig = {
         destination: '/mes-services', 
         permanent: true, 
       },
+      {
+        source: '/politique-confidentialite',
+        destination: '/politique-de-confidentialite',
+        permanent: true,
+      },
     ]
   },
 }

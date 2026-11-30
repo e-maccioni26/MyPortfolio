@@ -73,7 +73,7 @@ export default function SiteFooter() {
           <span>© {annee} Elone Maccioni · Développeur web freelance à Paris</span>
           <span style={{ display: "flex", flexWrap: "wrap", gap: "12px 24px" }}>
             <Link href="/mentions-legales">Mentions légales</Link>
-            <Link href="/politique-confidentialite">Confidentialité</Link>
+            <Link href="/politique-de-confidentialite">Politique de confidentialité</Link>
             <GererCookies />
           </span>
         </div>
