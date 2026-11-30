@@ -171,7 +171,7 @@ export default async function BlogArticlePage({
           </div>
 
           <aside className="art-cote">
-            <p className="art-lbl">Partager</p>
+            <p className="art-lbl">Me suivre</p>
             <Partage variante="colonne" url={url} titre={title} />
           </aside>
         </div>

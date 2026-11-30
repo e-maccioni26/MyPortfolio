@@ -1,12 +1,12 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Check, Link2 } from "lucide-react"
-import { IconeLinkedin, IconeX } from "./icones"
+import { Check, Link2, Share2 } from "lucide-react"
+import { IconeLinkedin, IconeMalt, LINKEDIN, MALT } from "./icones"
 
 /**
- * Boutons de partage d'un article. `ligne` sous le titre, `colonne` à droite du texte,
- * `barre` flottante en bas de l'écran sur mobile.
+ * Liens vers mes profils et copie du lien de l'article. `ligne` sous le titre,
+ * `colonne` à droite du texte, `barre` flottante en bas de l'écran sur mobile.
  */
 export default function Partage({ url, titre, variante }: { url: string; titre: string; variante: "ligne" | "colonne" | "barre" }) {
   const [copie, setCopie] = useState(false)
@@ -34,11 +34,11 @@ export default function Partage({ url, titre, variante }: { url: string; titre: 
 
   const boutons = (
     <div className="art-partage">
-      <a className="art-sb" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer" aria-label="Partager sur LinkedIn">
+      <a className="art-sb" href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="Mon profil LinkedIn">
         <IconeLinkedin />
       </a>
-      <a className="art-sb" href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(titre)}`} target="_blank" rel="noopener noreferrer" aria-label="Partager sur X">
-        <IconeX />
+      <a className="art-sb" href={MALT} target="_blank" rel="noopener noreferrer" aria-label="Mon profil Malt">
+        <IconeMalt />
       </a>
       <button type="button" className={`art-sb${copie ? " ok" : ""}`} onClick={copier} aria-label="Copier le lien">
         {copie ? <Check size={18} strokeWidth={2.6} aria-hidden="true" /> : <Link2 size={18} aria-hidden="true" />}
@@ -56,10 +56,11 @@ export default function Partage({ url, titre, variante }: { url: string; titre: 
       {natif ? (
         // L'annulation par l'utilisateur rejette la promesse : rien à signaler.
         <button type="button" className="art-natif" onClick={() => navigator.share({ title: titre, url }).catch(() => {})}>
+          <Share2 size={16} aria-hidden="true" />
           Partager l’article
         </button>
       ) : (
-        <span>Partager l’article</span>
+        <span>Retrouvez-moi</span>
       )}
       {boutons}
     </div>

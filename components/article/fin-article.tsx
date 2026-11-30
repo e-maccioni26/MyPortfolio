@@ -2,9 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { minutesDeLecture, type BlogPost } from "@/lib/blog-utils"
-import { IconeLinkedin } from "./icones"
-
-const LINKEDIN = "https://linkedin.com/in/elone-maccioni"
+import { IconeLinkedin, LINKEDIN } from "./icones"
 
 export function CarteAuteur({ nom }: { nom: string }) {
   return (
