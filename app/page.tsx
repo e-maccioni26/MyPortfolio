@@ -29,14 +29,11 @@ export const metadata: Metadata = {
   }
 }
 
-const STACK = ["React", "Next.js", "React Native", "WordPress", "SEO technique", "TypeScript"]
-
 // La liste tourne dans le navigateur : l’icône (une fonction) ne peut pas lui être passée.
 const SERVICES = services.map(({ titre, description }) => ({ titre, description }))
 
 const STATS = [
-  { val: 3, suf: " ans", label: "sur des projets digitaux au Crédit Agricole d’Île-de-France" },
-  { val: 4, suf: "", label: "avis clients publiés sur Malt" },
+  { val: 5, suf: " ans", label: "d’expérience" },
   { val: 24, suf: "h", label: "pour recevoir votre devis, gratuit" },
   { val: 15, suf: "+", label: "projets livrés" },
 ]
@@ -110,9 +107,10 @@ export default function Home() {
           <div className="marq-in">
             {[0, 1].map((k) => (
               <span key={k}>
-                {STACK.map((t) => (
-                  <span key={t}>
-                    {t} <b>✦</b>
+                {/* Deux fois la liste : chaque moitié doit couvrir un grand écran pour boucler sans trou. */}
+                {[...SERVICES, ...SERVICES].map(({ titre }, i) => (
+                  <span key={i}>
+                    {titre} <b>✦</b>
                   </span>
                 ))}
               </span>

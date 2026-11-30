@@ -249,10 +249,11 @@
 .term:hover { transform: perspective(1200px) rotateY(0) rotateX(0); }
 .tline { opacity: 0; animation: em-fade 0.5s ease forwards; }
 .marq { overflow: hidden; white-space: nowrap; transform: rotate(-2deg); background: var(--e-btn); color: #ffffff; margin: 0 -40px; }
-.marq-in { display: inline-flex; gap: 48px; padding: 22px 0; animation: em-slide 28s linear infinite; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; }
+.marq-in { display: inline-flex; padding: 22px 0; animation: em-slide 56s linear infinite; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; }
 .marq-in span { display: inline-flex; align-items: center; gap: 48px; }
+.marq-in > span { padding-right: 48px; }
 .marq-in b { color: #c4b5fd; }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--e-line); border: 1px solid var(--e-line); border-radius: 20px; overflow: hidden; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--e-line); border: 1px solid var(--e-line); border-radius: 20px; overflow: hidden; }
 .stat { background: var(--e-card); padding: 36px 28px; }
 
 .apropos { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 64px; align-items: center; }
@@ -516,7 +517,25 @@ a.info:hover .ic { background: var(--e-btn); color: #ffffff; }
 .ft-bottom a { color: var(--ft-muted); text-decoration: none; }
 .ft-bottom a:hover { color: var(--ft-acc); }
 
+/* ---------- Pages légales ---------- */
+.pg-legal .h1 { font-size: clamp(40px, 6.4vw, 88px); }
+.legal { padding-bottom: 140px; }
+.legal-art { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.7fr); gap: 24px; padding: 40px 0; border-top: 1px solid var(--e-line); }
+.legal-num { padding-top: 6px; font-size: 14px; color: var(--e-primary); }
+.legal-art h2 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.legal-txt { font-size: 17px; line-height: 1.7; color: var(--e-muted); }
+.legal-txt p { margin: 0; }
+.legal-txt strong { color: var(--e-fg); }
+.legal-txt a { color: var(--e-primary); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .legal { padding-bottom: 80px; }
+  .legal-art { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 28px 0; }
+}
+
 /* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .stats { grid-template-columns: minmax(0, 1fr); }
+}
 /* La navigation bascule en version mobile plus tôt que les pages. */
 @media (max-width: 1023.98px) {
   .sn .wrap { padding: 0 20px; }
@@ -538,11 +557,11 @@ a.info:hover .ic { background: var(--e-btn); color: #ffffff; }
   .hero { padding: 56px 0 72px; }
   .term { transform: none; }
   .apropos { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat { padding: 26px 20px; }
   .marq { margin: 0 -20px; }
-  .marq-in { font-size: 26px; gap: 28px; padding: 16px 0; }
+  .marq-in { font-size: 26px; padding: 16px 0; }
   .marq-in span { gap: 28px; }
+  .marq-in > span { padding-right: 28px; }
   .svc-row { grid-template-columns: 44px minmax(0, 1fr) 48px; row-gap: 0; padding: 22px 4px; }
   .svc-desc { display: none; grid-column: 2 / 3; padding-top: 10px; }
   .svc.on .svc-desc { display: block; }
