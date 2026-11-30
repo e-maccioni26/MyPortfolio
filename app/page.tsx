@@ -53,7 +53,7 @@ export default function Home() {
             <TitreAnime
               texte="Des sites et des apps qui Boost votre activité."
               accent={["apps"]}
-              accent2={["avancer"]}
+              accent2={["Boost"]}
               delai={120}
               prefixe={
                 // La pastille est dans le <h1> : le métier et la ville y sont lus par les moteurs et les IA.
