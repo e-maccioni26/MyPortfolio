@@ -4,12 +4,14 @@ import { Metadata } from "next"
 import { projects } from "@/components/projects-data"
 import ProjetsFiltres, { type CarteProjet } from "@/components/projets-filtres"
 import TitreAnime from "@/components/titre-anime"
+import { OG_PAR_DEFAUT } from "@/lib/partage"
 
 export const metadata: Metadata = {
   title: "Projets | Elone Maccioni — Développeur Freelance React/Next.js",
   description: "Découvrez mes projets en tant que développeur full stack. Consultez mon portefeuille comprenant des sites web, applications et solutions digitales.",
   keywords: ["projets web", "portfolio développeur", "développement web", "applications", "sites web", "Elone Maccioni", "freelance", "landing page"],
   openGraph: {
+    ...OG_PAR_DEFAUT,
     description: "Découvrez mes projets de développement web en tant que développeur full stack. Consultez mon portefeuille comprenant des sites web, applications et solutions digitales.",
     url: "https://elonemaccioni.fr/projets",
   },

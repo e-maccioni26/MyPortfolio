@@ -10,6 +10,7 @@ import EnteteSection from "@/components/entete-section"
 import ProjetsBento from "@/components/home/projets-bento"
 import { projects } from "@/components/projects-data"
 import { services } from "@/components/services-data"
+import { OG_PAR_DEFAUT } from "@/lib/partage"
 
 export const metadata: Metadata = {
   title: "Mes services | Elone Maccioni - Développeur Freelance React/Next.js",
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     "Elone Maccioni"
   ],
   openGraph: {
+    ...OG_PAR_DEFAUT,
     description: "Accompagnement sur-mesure pour vos projets digitaux : création d'applications web (SaaS), refonte de sites vitrines et optimisation de performance.",
     url: "https://elonemaccioni.fr/mes-services",
   },

@@ -28,25 +28,17 @@ export const metadata: Metadata = {
   publisher: "Elone Maccioni",
   // Autorise les grands visuels dans les résultats et dans Google Discover.
   robots: { index: true, follow: true, "max-image-preview": "large" },
+  // Images : `app/opengraph-image.png` et `app/twitter-image.png`, balises générées par Next.
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    url: "https://elonemaccioni.fr/",
-    description: "Développeur web freelance à Paris, spécialiste React, Next.js et WordPress. Sites vitrines, refontes et applications sur mesure.",
     siteName: "Elone Maccioni",
-    images: [
-      {
-        url: "https://elonemaccioni.fr/og-default.png",
-        width: 1200,
-        height: 630,
-        alt: "Elone Maccioni, développeur web freelance à Paris"
-      }
-    ]
+    url: "/",
+    description: "Développeur web freelance à Paris, spécialiste React, Next.js et WordPress. Sites vitrines, refontes et applications sur mesure.",
   },
   twitter: {
     card: "summary_large_image",
     description: "Développeur web freelance à Paris, spécialiste React, Next.js et WordPress. Sites vitrines, refontes et applications sur mesure.",
-    images: ["https://elonemaccioni.fr/og-default.png"]
   },
   // Pas de canonical ici : une valeur par défaut serait héritée par toute page
   // qui n'en définit pas, et la déclarerait copie de l'accueil.

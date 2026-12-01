@@ -12,6 +12,7 @@ import AidesLecture from "@/components/article/aides-lecture"
 import { SommaireLateral, SommaireMobile } from "@/components/article/sommaire"
 import { ALireAussi, AppelFinal, BandeauVeille, CarteAuteur } from "@/components/article/fin-article"
 import { ArticleSchema } from "@/app/components/article-schema"
+import { IMAGE_PARTAGE } from "@/lib/partage"
 import "./article.css"
 
 export async function generateStaticParams() {
@@ -43,13 +44,13 @@ export async function generateMetadata({
       type: "article",
       images: frontmatter.coverImage
         ? [{ url: `https://elonemaccioni.fr${frontmatter.coverImage}`, width: 1200, height: 630, alt: frontmatter.title }]
-        : [{ url: "https://elonemaccioni.fr/og-default.png", width: 1200, height: 630, alt: frontmatter.title }],
+        : [IMAGE_PARTAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: frontmatter.title,
       description: tronquer(frontmatter.excerpt),
-      images: frontmatter.coverImage ? [`https://elonemaccioni.fr${frontmatter.coverImage}`] : ["https://elonemaccioni.fr/og-default.png"],
+      images: frontmatter.coverImage ? [`https://elonemaccioni.fr${frontmatter.coverImage}`] : [IMAGE_PARTAGE],
     },
     authors: [{ name: frontmatter.author }],
     other: {

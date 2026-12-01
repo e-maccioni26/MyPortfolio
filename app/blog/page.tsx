@@ -2,12 +2,14 @@ import { Metadata } from "next"
 import { getAllPosts } from "@/lib/blog"
 import BlogList from "@/components/blog-list"
 import TitreAnime from "@/components/titre-anime"
+import { OG_PAR_DEFAUT } from "@/lib/partage"
 
 export const metadata: Metadata = {
   title: "Blog | Elone Maccioni - Développeur Freelance React/Next.js",
   description: "Retrouvez toutes les dernières actualités tech et IA sur mon blog.",
   keywords: ["blog développeur", "articles", "veille tech", "ia générative", "développement web", "Elone Maccioni", "freelance"],
   openGraph: {
+    ...OG_PAR_DEFAUT,
     description: "Retrouvez toutes les dernières actualités tech et IA sur mon blog.",
     url: "https://elonemaccioni.fr/blog",
   },
