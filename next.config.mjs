@@ -20,7 +20,7 @@ const nextConfig = {
     formats: ['image/avif', 'image/webp'],
   },
   // --- AJOUT DE LA REDIRECTION ICI ---
-  // HSTS est déjà ajouté par Vercel ; ces deux en-têtes complètent le socle.
+  // HSTS est déjà ajouté par Vercel ; ces en-têtes complètent le socle.
   async headers() {
     return [
       {
@@ -28,7 +28,14 @@ const nextConfig = {
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
         ],
+      },
+      {
+        source: '/:path*',
+        // L’aperçu Google Tag Manager (`?gtm_debug=`) a besoin du lien avec la fenêtre qui l’ouvre.
+        missing: [{ type: 'query', key: 'gtm_debug' }],
+        headers: [{ key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' }],
       },
     ]
   },
