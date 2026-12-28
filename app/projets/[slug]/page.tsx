@@ -123,7 +123,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <dl className="meta fadein" style={{ animationDelay: "700ms", margin: 0 }}>
           {[
             ["Nature", project.type],
-            ["Stack", project.technologies.slice(0, 3).join(", ")],
+            ...(project.technologies.length ? [["Stack", project.technologies.slice(0, 3).join(", ")]] : []),
             ["Rôle", "Conception et développement"],
             ["Statut", statut],
           ].map(([label, valeur]) => (
@@ -222,20 +222,23 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
-      <section className="wrap" style={{ paddingTop: 120, paddingBottom: 140 }}>
-        <div className="reveal" style={{ marginBottom: 40 }}>
-          <span className="eyebrow mono">Technologies utilisées</span>
-        </div>
-        <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", gap: 14 }}>
-          {project.technologies.map((t, i) => (
-            <li key={t} className="st" style={{ animationDelay: `${300 + i * 90}ms` }}>
-              {t}
-            </li>
-          ))}
-        </ul>
-      </section>
+      {project.technologies.length > 0 && (
+        <section className="wrap" style={{ paddingTop: 120, paddingBottom: 140 }}>
+          <div className="reveal" style={{ marginBottom: 40 }}>
+            <span className="eyebrow mono">Technologies utilisées</span>
+          </div>
+          <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", gap: 14 }}>
+            {project.technologies.map((t, i) => (
+              <li key={t} className="st" style={{ animationDelay: `${300 + i * 90}ms` }}>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
-      <section className="wrap reveal" style={{ paddingBottom: 140 }}>
+      {/* Sans section « Technologies », rien ne sépare « Projet suivant » du bloc précédent. */}
+      <section className="wrap reveal" style={{ paddingTop: project.technologies.length ? 0 : 120, paddingBottom: 140 }}>
         <span className="eyebrow mono" style={{ display: "block", marginBottom: 24 }}>
           Projet suivant
         </span>
@@ -267,7 +270,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           image: project.thumbnail,
           url: `https://elonemaccioni.fr${project.link}`,
           author: "Elone Maccioni",
-          keywords: project.technologies.join(", "),
+          keywords: project.technologies.join(", ") || undefined,
         }}
       />
     </main>

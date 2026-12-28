@@ -31,3 +31,6 @@ next-env.d.ts
 /components/newsletter-form.tsx
 /components/newsletter-section.tsx
 /app/api/newsletter/
+
+# macOS
+.DS_Store

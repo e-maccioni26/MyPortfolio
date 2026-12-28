@@ -377,4 +377,27 @@ export const projects: Project[] = [
     longDescription: "EMD DESTOCK est un fournisseur de parfums et de cosmétiques qui vend à des magasins et points de vente. Je développe pour lui deux applications qui partagent une même base Supabase : une app iOS en Expo et React Native où les clients professionnels consultent le catalogue et passent commande, et un back-office en Next.js, installable en PWA, où l'équipe gère commandes, produits, stocks, clients et encarts d'accueil. Il n'y a pas de paiement en ligne : une commande est une demande transmise au fournisseur. L'essentiel des règles métier vit côté base : la commande passe par une fonction SQL atomique qui verrouille les lignes, vérifie et décrémente le stock, donc deux clients qui visent le dernier exemplaire ne peuvent pas tous deux l'obtenir. Le projet avance par lots, chacun validé avec le client avant le suivant.",
     technologies: ["React Native", "Expo", "Next.js", "TypeScript", "Supabase", "PostgreSQL", "TailwindCss"],
   },
-] 
+  {
+    title: "CMS Pro BPME, back-office éditorial sur mesure",
+    link: "/projets/cms-pro-bpme",
+    nom: "CMS Pro BPME",
+    type: "Back-office éditorial",
+    resume: "Un back-office éditorial sur mesure pour le site Pro BPME du Crédit Agricole d’Île-de-France.",
+    categorie: "apps",
+    // Maquette validée du tableau de bord : remplacer par une capture de l'application une fois la recette faite.
+    thumbnail: "/images/projects/cms-pro-bpme.png",
+    description: "Back-office éditorial (CMS) sur mesure",
+    enCours: true,
+    longDescription: "Je développe pour le Crédit Agricole d’Île-de-France le back-office éditorial du site Pro BPME. L’équipe du client y crée, organise et publie ses pages et ses articles sans passer par un CMS du marché. Tout le back-office est développé sur mesure, de la connexion à la publication. Le projet avance par journées de travail, chacune validée par ses tests avant de passer à la suivante. Les comptes et les droits, l’éditeur de pages par composants et la publication sont en place. Restent notamment la médiathèque, les paramètres SEO, la navigation et l’historique des versions.",
+    // Volontairement vide : la stack technique du client reste confidentielle (SI du Crédit Agricole).
+    technologies: [],
+    features: [
+      "Comptes et droits : connexion sécurisée, déconnexion après une heure d’inactivité, verrouillage du compte après des échecs répétés, deux rôles.",
+      "Demande d’accès : un collaborateur demande un compte, un administrateur le valide ou le refuse.",
+      "Éditeur par composants : douze types de blocs à empiler et réordonner par glisser-déposer, sur sept modèles de pages.",
+      "Enregistrement automatique : le brouillon est sauvegardé pendant la saisie, avec des versions manuelles.",
+      "Publication : mise en ligne, retrait et redirections, avec un aperçu avant publication.",
+      "Journal : activité des utilisateurs et erreurs, y compris celles qui surviennent dans le navigateur.",
+    ],
+  },
+]
